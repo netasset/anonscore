@@ -113,9 +113,9 @@ function App() {
     try { document.documentElement.lang = _lang; } catch {}
     const set = (sel, attr, val) => { let el = document.querySelector(sel); if (!el) { el = document.createElement("meta"); document.head.appendChild(el); } el.setAttribute(attr, val); };
     document.title = "AnonScore — Free Bitcoin & Lightning Privacy Audit";
-    set('meta[name="description"]',    "content", "Paste a Bitcoin address or Lightning node pubkey. Get a privacy score, every issue explained, and a ranked fix plan. Free, open source, nothing stored.");
+    set('meta[name="description"]',    "content", "Paste a Bitcoin address or Lightning node pubkey. Get a privacy score, every issue explained, and a ranked fix plan. Free, open source. Scoring runs in your browser.");
     set('meta[property="og:title"]',   "content", "AnonScore — Free Bitcoin & Lightning Privacy Audit");
-    set('meta[property="og:description"]', "content", "11 Bitcoin heuristics + 8 Lightning checks. Score 0–100. Free, open source, runs in your browser. No data stored.");
+    set('meta[property="og:description"]', "content", "11 Bitcoin heuristics + 8 Lightning checks. Score 0–100. Free, open source. Scoring runs in your browser; chain lookups are fetched separately.");
     set('meta[property="og:url"]',     "content", "https://anonscore.com");
     set('meta[property="og:type"]',    "content", "website");
     set('meta[property="og:image"]',   "content", "https://anonscore.com/og.png");

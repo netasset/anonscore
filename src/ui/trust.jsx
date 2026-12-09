@@ -70,17 +70,17 @@ function RelayToggle({ trustLine }) {
 // tool should hold itself to: don't ask for trust — hand over the evidence.
 const REPO = "https://github.com/netasset/anonscore";
 const GUARANTEES = [
-  { icon: "⬡", label: "No server, no backend", desc: "Lookups read a public explorer — through our no-log relay by default, or straight from your browser with the relay off. Either way nothing touches an AnonScore database. There isn't one.",
-    proof: "read the fetch code", href: `${REPO}/blob/main/src/client/chain.jsx` },
-  { icon: "◌", label: "Nothing stored or logged", desc: "No database, no analytics, no session tracking. Your scan history lives in your browser's local storage and never leaves it.",
+  { icon: "⬡", label: "Relay forwards lookups", desc: "Scoring does not need a scoring server. The chain lookup does leave the browser: by default it goes to our Cloudflare Worker, which requests only allowlisted address, transaction, and Lightning paths from blockstream.info or mempool.space, using a fresh GET that does not copy your headers. That worker's source stores nothing and writes no logs, and its config turns observability off. Switch the relay off and the browser calls the explorer itself.",
+    proof: "read the relay", href: `${REPO}/blob/main/workers/relay/worker.js` },
+  { icon: "◌", label: "History stays local", desc: "Recent scans sit in this browser's local storage and are not attached to a lookup. The site sets no cookies and has no analytics. The relay has no storage. If you use the Privacy Assistant, its worker stores one integer — a 24-hour counter keyed by an HMAC of your IP and the UTC date — and does not store the chat or the address.",
     proof: "see the privacy stance", href: `${REPO}#privacy-stance-what-makes-this-site-different` },
-  { icon: "◎", label: "Scoring runs in your browser", desc: "All 11 heuristics execute locally. Your score and results are computed on your device and sent nowhere — not even to us.",
+  { icon: "◎", label: "Scoring runs in your browser", desc: "All 11 heuristics run on this device, on the chain data the lookup returned. The score is sent only if you open the Privacy Assistant and accept the disclosure. That request includes the score, the issue names, and the recommendations, not the scanned address.",
     proof: "read the heuristics", href: `${REPO}/blob/main/src/scoring/engine.jsx` },
-  { icon: "⬢", label: "Zero third-party requests", desc: "Every script, font, and icon is self-hosted. A strict Content-Security-Policy makes your browser block anything else — enforced by the browser, not by our promise.",
+  { icon: "⬢", label: "Scripts and fonts are self-hosted", desc: "Every script, font, and icon loads from this site. The Content-Security-Policy allows connections only to this site, blockstream.info, mempool.space, and the two AnonScore workers. The browser blocks other hosts.",
     proof: "read the CSP header", href: `${REPO}/blob/main/_headers` },
   { icon: "◇", label: "Even the relay can't remember you", desc: "A stateless Worker: no storage, no logging code, observability pinned off in its config. 'No logs' is a setting in the public repo, not a claim you have to trust.",
     proof: "read the relay source", href: `${REPO}/blob/main/workers/relay/worker.js` },
-  { icon: "▣", label: "Open source, MIT, auditable in minutes", desc: "One readable repo: site, heuristics, relay. Security issues get a private disclosure path. Even our funding is disclosed, in the footer.",
+  { icon: "▣", label: "Open source, MIT, auditable in minutes", desc: "One readable repo: the site, the heuristics, the relay, and the AI worker. Security issues get a private disclosure path. Even our funding is disclosed, in the footer.",
     proof: "browse the repo", href: REPO },
 ];
 

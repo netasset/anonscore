@@ -282,7 +282,7 @@ const COACH = {
   }, {
     icon: "⌂",
     title: "Multi-device",
-    desc: "Pick up where you left off across devices. Memory is passphrase-encrypted; the server can't read it."
+    desc: "Planned for the paid tier. No memory server exists in this repo yet — this page is only a waitlist."
   }, {
     icon: "✓",
     title: "Personal fix queue",
@@ -294,7 +294,7 @@ const STRINGS = {
   en: {
     "nav.free": "Free",
     "nav.nocookies": "✓ No cookies",
-    "nav.nothingstored": "✓ Nothing stored",
+    "nav.nothingstored": "✓ History stays local",
     "nav.tor": "✓ Tor compatible",
     "nav.opensource": "✓ Open source",
     "umbrella.label": "TOOLKIT",
@@ -306,12 +306,12 @@ const STRINGS = {
     "hero.h1.line1": "Is your Bitcoin",
     "hero.h1.line2": "stack leaking?",
     "hero.h1.em": "Find out in 60 seconds.",
-    "hero.sub": "Paste an address. Get a score from 0–100 and the fix that moves it most. It runs in your browser. Nothing is stored.",
+    "hero.sub": "Paste an address. Get a score from 0–100 and the fix that moves it most. Scoring runs in your browser; the relay only forwards the chain lookup.",
     "spectrum.low": "0 · Fully traceable",
     "spectrum.avg": "typical wallet: ~38",
     "spectrum.high": "100 · Invisible",
-    "trust.btc": "₿ Addresses are public by design — we never see or store yours. The relay decides whether the explorer can see your IP too.",
-    "trust.ln": "⚡ Node pubkeys are public on the gossip network — we never see or store yours. The relay decides whether mempool.space can see your IP too.",
+    "trust.btc": "₿ Addresses are public by design. With the relay on, our worker forwards the lookup and its code stores nothing. With it off, the explorer sees your IP next to the address.",
+    "trust.ln": "⚡ Node pubkeys are public on the gossip network. With the relay on, our worker forwards the lookup to mempool.space and its code stores nothing. With it off, mempool.space sees your IP next to the pubkey.",
     "relay.on.label": "Privacy relay on",
     "relay.off.label": "Privacy relay off",
     "relay.on.body": " — your IP stays hidden behind our open-source, no-log relay. The explorer ({x}) sees only the address.",
@@ -326,10 +326,10 @@ const STRINGS = {
     "open.h2.em": "Verify.",
     "recent.note": "Saved only in this browser's local storage — gone when you hit CLEAR ALL or clear this site's data in your browser. (Note: clearing browsing history alone doesn't remove site data.)",
     "recent.clear": "CLEAR ALL",
-    "g.0.label": "No server, no backend",
-    "g.1.label": "Nothing stored or logged",
+    "g.0.label": "Relay forwards lookups",
+    "g.1.label": "History stays local",
     "g.2.label": "Scoring runs in your browser",
-    "g.3.label": "Zero third-party requests",
+    "g.3.label": "Scripts and fonts are self-hosted",
     "g.4.label": "Even the relay can't remember you",
     "g.5.label": "Open source, MIT, auditable in minutes",
     "cta.analyze": "Analyze →",
@@ -346,7 +346,7 @@ const STRINGS = {
     "err.lnaddress": "Lightning addresses can't be audited yet — paste your node's 66-character pubkey instead.",
     "finalcta.h2.a": "A typical wallet scores ~38/100.",
     "finalcta.h2.b": "Where does yours land?",
-    "finalcta.sub": "Free, open source, nothing stored. Takes 60 seconds.",
+    "finalcta.sub": "Free, open source, scored in your browser. Takes 60 seconds.",
     "finalcta.scan": "Analyze an address ↑",
     "finalcta.sample": "▶ See a sample wallet",
     "scanning.btc.title": "Analyzing your wallet…",
@@ -359,7 +359,7 @@ const STRINGS = {
   es: {
     "nav.free": "Gratis",
     "nav.nocookies": "✓ Sin cookies",
-    "nav.nothingstored": "✓ Nada se guarda",
+    "nav.nothingstored": "✓ Historial local",
     "nav.tor": "✓ Compatible con Tor",
     "nav.opensource": "✓ Código abierto",
     "umbrella.label": "KIT",
@@ -371,12 +371,12 @@ const STRINGS = {
     "hero.h1.line1": "¿Tu stack de Bitcoin",
     "hero.h1.line2": "está filtrando datos?",
     "hero.h1.em": "Descúbrelo en 60 segundos.",
-    "hero.sub": "Pega una dirección. Obtén una puntuación de 0 a 100 y la mejora que más la mueve. Corre en tu navegador. Nada se guarda.",
+    "hero.sub": "Pega una dirección. Obtén una puntuación de 0 a 100 y la mejora que más la mueve. El puntaje corre en tu navegador; el relé solo reenvía la consulta a la cadena.",
     "spectrum.low": "0 · Totalmente rastreable",
     "spectrum.avg": "billetera típica: ~38",
     "spectrum.high": "100 · Invisible",
-    "trust.btc": "₿ Las direcciones son públicas por diseño — nunca vemos ni guardamos la tuya. El relé decide si el explorador también puede ver tu IP.",
-    "trust.ln": "⚡ Las claves de nodo son públicas en la red gossip — nunca vemos ni guardamos la tuya. El relé decide si mempool.space también puede ver tu IP.",
+    "trust.btc": "₿ Las direcciones son públicas por diseño. Con el relé activo, nuestro worker reenvía la consulta y su código no la guarda. Si lo apagas, el explorador ve tu IP junto a la dirección.",
+    "trust.ln": "⚡ Las claves de nodo son públicas en la red gossip. Con el relé activo, nuestro worker reenvía la consulta a mempool.space y su código no la guarda. Si lo apagas, mempool.space ve tu IP junto a la clave.",
     "relay.on.label": "Relé de privacidad activado",
     "relay.off.label": "Relé de privacidad desactivado",
     "relay.on.body": " — tu IP queda oculta tras nuestro relé de código abierto y sin registros. El explorador ({x}) solo ve la dirección.",
@@ -391,10 +391,10 @@ const STRINGS = {
     "open.h2.em": "Verifica.",
     "recent.note": "Guardado solo en el almacenamiento local de este navegador — desaparece con BORRAR TODO o al borrar los datos de este sitio en tu navegador. (Nota: borrar solo el historial de navegación no elimina los datos del sitio.)",
     "recent.clear": "BORRAR TODO",
-    "g.0.label": "Sin servidor, sin backend",
-    "g.1.label": "Nada guardado ni registrado",
+    "g.0.label": "El relé reenvía las consultas",
+    "g.1.label": "El historial queda en el navegador",
     "g.2.label": "El análisis corre en tu navegador",
-    "g.3.label": "Cero peticiones a terceros",
+    "g.3.label": "Scripts y fuentes alojados aquí",
     "g.4.label": "Ni el relé puede recordarte",
     "g.5.label": "Código abierto, MIT, auditable en minutos",
     "cta.analyze": "Analizar →",
@@ -411,7 +411,7 @@ const STRINGS = {
     "err.lnaddress": "Las direcciones Lightning aún no se pueden auditar — pega la clave pública (66 caracteres hex) de tu nodo.",
     "finalcta.h2.a": "Una billetera típica puntúa ~38/100.",
     "finalcta.h2.b": "¿Dónde queda la tuya?",
-    "finalcta.sub": "Gratis, código abierto, nada se guarda. Toma 60 segundos.",
+    "finalcta.sub": "Gratis, código abierto, puntaje en tu navegador. Toma 60 segundos.",
     "finalcta.scan": "Analizar una dirección ↑",
     "finalcta.sample": "▶ Ver una billetera de ejemplo",
     "scanning.btc.title": "Analizando tu billetera…",
@@ -7475,26 +7475,26 @@ function RelayToggle({
 const REPO = "https://github.com/netasset/anonscore";
 const GUARANTEES = [{
   icon: "⬡",
-  label: "No server, no backend",
-  desc: "Lookups read a public explorer — through our no-log relay by default, or straight from your browser with the relay off. Either way nothing touches an AnonScore database. There isn't one.",
-  proof: "read the fetch code",
-  href: `${REPO}/blob/main/src/client/chain.jsx`
+  label: "Relay forwards lookups",
+  desc: "Scoring does not need a scoring server. The chain lookup does leave the browser: by default it goes to our Cloudflare Worker, which requests only allowlisted address, transaction, and Lightning paths from blockstream.info or mempool.space, using a fresh GET that does not copy your headers. That worker's source stores nothing and writes no logs, and its config turns observability off. Switch the relay off and the browser calls the explorer itself.",
+  proof: "read the relay",
+  href: `${REPO}/blob/main/workers/relay/worker.js`
 }, {
   icon: "◌",
-  label: "Nothing stored or logged",
-  desc: "No database, no analytics, no session tracking. Your scan history lives in your browser's local storage and never leaves it.",
+  label: "History stays local",
+  desc: "Recent scans sit in this browser's local storage and are not attached to a lookup. The site sets no cookies and has no analytics. The relay has no storage. If you use the Privacy Assistant, its worker stores one integer — a 24-hour counter keyed by an HMAC of your IP and the UTC date — and does not store the chat or the address.",
   proof: "see the privacy stance",
   href: `${REPO}#privacy-stance-what-makes-this-site-different`
 }, {
   icon: "◎",
   label: "Scoring runs in your browser",
-  desc: "All 11 heuristics execute locally. Your score and results are computed on your device and sent nowhere — not even to us.",
+  desc: "All 11 heuristics run on this device, on the chain data the lookup returned. The score is sent only if you open the Privacy Assistant and accept the disclosure. That request includes the score, the issue names, and the recommendations, not the scanned address.",
   proof: "read the heuristics",
   href: `${REPO}/blob/main/src/scoring/engine.jsx`
 }, {
   icon: "⬢",
-  label: "Zero third-party requests",
-  desc: "Every script, font, and icon is self-hosted. A strict Content-Security-Policy makes your browser block anything else — enforced by the browser, not by our promise.",
+  label: "Scripts and fonts are self-hosted",
+  desc: "Every script, font, and icon loads from this site. The Content-Security-Policy allows connections only to this site, blockstream.info, mempool.space, and the two AnonScore workers. The browser blocks other hosts.",
   proof: "read the CSP header",
   href: `${REPO}/blob/main/_headers`
 }, {
@@ -7506,7 +7506,7 @@ const GUARANTEES = [{
 }, {
   icon: "▣",
   label: "Open source, MIT, auditable in minutes",
-  desc: "One readable repo: site, heuristics, relay. Security issues get a private disclosure path. Even our funding is disclosed, in the footer.",
+  desc: "One readable repo: the site, the heuristics, the relay, and the AI worker. Security issues get a private disclosure path. Even our funding is disclosed, in the footer.",
   proof: "browse the repo",
   href: REPO
 }];
@@ -10241,12 +10241,12 @@ function Landing({
     n: "01",
     icon: "📋",
     title: "Paste an address",
-    desc: "A Bitcoin address or a Lightning node pubkey. No account. The result stays in this browser."
+    desc: "A Bitcoin address or a Lightning node pubkey. No account. The score is computed in this browser."
   }, {
     n: "02",
     icon: "🔍",
     title: "The checks run here",
-    desc: "Eleven on-chain heuristics, or eight Lightning checks. The same patterns surveillance firms use — nothing is uploaded to score it."
+    desc: "Eleven on-chain heuristics, or eight Lightning checks, run on this device. The chain lookup is separate: by default the relay forwards it to a public explorer and its code does not store it."
   }, {
     n: "03",
     icon: "🎯",
@@ -14523,7 +14523,7 @@ function CoachWaitlist({
       borderLeft: `1px solid ${T.border}`,
       background: T.cyanLo
     }
-  }, "COACH")), [["The full audit (11 BTC + 8 LN heuristics)", "✓ always free", "✓ always free"], ["AI assistant — messages per session", "5", "Unlimited"], ["Memory across scans", "—", "✓ passphrase-encrypted"], ["Multi-device continuity", "—", "✓"], ["Personal fix queue with progress", "Per address", "✓ across every wallet"], ["Address ever sent to the AI", "Never", "Never"]].map(([what, free, coach], i, arr) => React.createElement("div", {
+  }, "COACH")), [["The full audit (11 BTC + 8 LN heuristics)", "✓ always free", "✓ always free"], ["AI assistant — messages per session", "5", "Unlimited"], ["Memory across scans", "—", "Not built yet"], ["Multi-device continuity", "—", "✓"], ["Personal fix queue with progress", "Per address", "✓ across every wallet"], ["Scanned address in the AI request", "No", "Not built yet"]].map(([what, free, coach], i, arr) => React.createElement("div", {
     key: what,
     style: {
       display: "grid",
@@ -14574,11 +14574,7 @@ function CoachWaitlist({
       color: T.textMid,
       lineHeight: 1.7
     }
-  }, "Coach memory is encrypted client-side with a passphrase you choose \u2014 the server stores only ciphertext it can't read. Wallet addresses you scan are ", React.createElement("strong", {
-    style: {
-      color: T.text
-    }
-  }, "never"), " sent to the AI; only your score and issue names are. Free or paid, this stays the same.")), React.createElement("div", {
+  }, "This page is a waitlist. There is no Coach memory server in this repo, and nothing here is stored as encrypted memory. The assistant that runs today sends the score, issue names, and recommendations to the AI worker after you accept the disclosure, and does not attach the scanned address. That worker stores a 24-hour rate-limit counter, not the chat.")), React.createElement("div", {
     style: {
       textAlign: "center",
       marginTop: 32
@@ -14914,7 +14910,7 @@ function AiConsentGate({
       letterSpacing: 1.5,
       marginBottom: 10
     }
-  }, "\u2715 NEVER SENT"), (walletMeta?.isPublic ? ["Your identity or IP address", "Any data beyond what's shown above"] : ["Your Bitcoin address", "Transaction IDs or UTXO data", "Any data that could identify your wallet"]).map((line, i) => React.createElement("div", {
+  }, "\u2715 NEVER SENT"), (walletMeta?.isPublic ? ["Your IP inside this text — the worker only HMACs it for the 24h counter", "Anything you do not type into the chat"] : ["Your Bitcoin address", "Transaction IDs or UTXO data", "Anything you do not type into the chat"]).map((line, i) => React.createElement("div", {
     key: i,
     style: {
       display: "flex",
@@ -14943,7 +14939,7 @@ function AiConsentGate({
       lineHeight: 1.7,
       marginBottom: 14
     }
-  }, "Anthropic does not train on API data. Each session is independent \u2014 no history persists between conversations.", " ", React.createElement("a", {
+  }, "Anthropic's API policy says they do not train on API inputs. This worker does not enforce that. This page does not save the chat.", " ", React.createElement("a", {
     href: "https://www.anthropic.com/privacy",
     target: "_blank",
     rel: "noopener noreferrer",
@@ -14977,7 +14973,7 @@ function AiConsentGate({
     style: {
       color: T.text
     }
-  }, "5 messages per conversation."), " To prevent abuse, a temporary anonymous counter is stored for 24 hours against a hashed version of your IP \u2014 never linked to you or your address. Resets daily.")), React.createElement("div", {
+  }, "5 messages in this chat,"), " and 5 requests per HMAC of your IP per UTC day. The worker stores that count \u2014 an integer \u2014 for 24 hours, not the address.")), React.createElement("div", {
     style: {
       display: "flex",
       gap: 10
@@ -15078,7 +15074,7 @@ function ConfirmScanModal({
       lineHeight: 1.65,
       marginBottom: 20
     }
-  }, relay ? React.createElement(React.Fragment, null, "The privacy relay is on, so ", exp.label, " sees the address and not your IP. Nothing is stored. Turn the relay off under the address box if you would rather the lookup never touch AnonScore.") : React.createElement(React.Fragment, null, "The privacy relay is off, so this queries ", exp.label, " directly and that explorer sees your IP next to the address. Turn the relay on under the address box to hide it.")), React.createElement("div", {
+  }, relay ? React.createElement(React.Fragment, null, "The privacy relay is on, so ", exp.label, " sees the address and not your IP. The relay forwards that request, and its code stores nothing. Turn the relay off under the address box if you would rather the lookup never touch AnonScore.") : React.createElement(React.Fragment, null, "The privacy relay is off, so this queries ", exp.label, " directly and that explorer sees your IP next to the address. Turn the relay on under the address box to hide it.")), React.createElement("div", {
     style: {
       display: "flex",
       gap: 10
@@ -15263,7 +15259,7 @@ function AiAssistant({
       color: T.textDim,
       letterSpacing: 1
     }
-  }, "Address never shared")), React.createElement("div", {
+  }, "Scanned address omitted")), React.createElement("div", {
     style: {
       display: "flex",
       alignItems: "center",
@@ -19539,13 +19535,13 @@ function Dashboard({
       }
     }, [{
       icon: "✕",
-      label: "Address never sent"
+      label: "Address not attached"
     }, {
-      icon: "✕",
-      label: "No data stored"
+      icon: "✓",
+      label: "Only a 24h counter"
     }, {
-      icon: "✕",
-      label: "Not used for training"
+      icon: "✓",
+      label: "Shown before send"
     }].map((badge, i) => React.createElement("div", {
       key: i,
       style: {
@@ -19619,7 +19615,7 @@ function Dashboard({
         color: T.textMid,
         lineHeight: 1.55
       }
-    }, "A walkthrough for your ", checks.filter(c => c.status !== "pass").length, " issues. You'll see the exact text first \u2014 the score and these findings, never your address. ", React.createElement("span", {
+    }, "A walkthrough for your ", checks.filter(c => c.status !== "pass").length, " issues. You'll see the exact text first \u2014 the score and these findings. The scanned address is not attached. ", React.createElement("span", {
       style: {
         color: T.textDim
       }
@@ -21054,13 +21050,13 @@ function LightningDashboard({
     }
   }, [{
     icon: "✕",
-    label: "Node ID never sent"
+    label: "Node ID not attached"
   }, {
-    icon: "✕",
-    label: "No data stored"
+    icon: "✓",
+    label: "Only a 24h counter"
   }, {
-    icon: "✕",
-    label: "Not used for training"
+    icon: "✓",
+    label: "Shown before send"
   }].map((badge, i) => React.createElement("div", {
     key: i,
     style: {
@@ -21134,7 +21130,7 @@ function LightningDashboard({
       color: T.textMid,
       lineHeight: 1.55
     }
-  }, "A walkthrough for your ", checks.filter(c => c.status !== "pass").length, " Lightning issues. You'll see the exact text first \u2014 the score and these findings, never your node pubkey. ", React.createElement("span", {
+  }, "A walkthrough for your ", checks.filter(c => c.status !== "pass").length, " Lightning issues. You'll see the exact text first \u2014 the score and these findings. The node pubkey is not attached. ", React.createElement("span", {
     style: {
       color: T.textDim
     }
@@ -21741,9 +21737,9 @@ function App() {
       el.setAttribute(attr, val);
     };
     document.title = "AnonScore — Free Bitcoin & Lightning Privacy Audit";
-    set('meta[name="description"]', "content", "Paste a Bitcoin address or Lightning node pubkey. Get a privacy score, every issue explained, and a ranked fix plan. Free, open source, nothing stored.");
+    set('meta[name="description"]', "content", "Paste a Bitcoin address or Lightning node pubkey. Get a privacy score, every issue explained, and a ranked fix plan. Free, open source. Scoring runs in your browser.");
     set('meta[property="og:title"]', "content", "AnonScore — Free Bitcoin & Lightning Privacy Audit");
-    set('meta[property="og:description"]', "content", "11 Bitcoin heuristics + 8 Lightning checks. Score 0–100. Free, open source, runs in your browser. No data stored.");
+    set('meta[property="og:description"]', "content", "11 Bitcoin heuristics + 8 Lightning checks. Score 0–100. Free, open source. Scoring runs in your browser; chain lookups are fetched separately.");
     set('meta[property="og:url"]', "content", "https://anonscore.com");
     set('meta[property="og:type"]', "content", "website");
     set('meta[property="og:image"]', "content", "https://anonscore.com/og.png");

@@ -1,7 +1,7 @@
 {
   "name": "AnonScore — Bitcoin & Lightning Privacy Audit",
   "short_name": "AnonScore",
-  "description": "Free client-side Bitcoin & Lightning privacy audit. Scores any address or node 0–100, explains every issue, and gives a ranked fix plan. Nothing is stored.",
+  "description": "Free Bitcoin and Lightning privacy audit. Scores any address or node 0–100 in the browser, explains every issue, and gives a ranked fix plan. Chain lookups go to a public explorer, by default through a relay whose code does not store them.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

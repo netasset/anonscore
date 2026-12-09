@@ -60,7 +60,7 @@ const COACH = {
   benefits: [
     { icon: "∞",  title: "Unlimited messages",  desc: "Today's 5/day cap → none. Ask as much as you need." },
     { icon: "⏱",  title: "Persistent memory",   desc: "The Coach remembers your scans, the fixes you've shipped, and what's next." },
-    { icon: "⌂",  title: "Multi-device",        desc: "Pick up where you left off across devices. Memory is passphrase-encrypted; the server can't read it." },
+    { icon: "⌂",  title: "Multi-device",        desc: "Planned for the paid tier. No memory server exists in this repo yet — this page is only a waitlist." },
     { icon: "✓",  title: "Personal fix queue",  desc: "Tracked plan across all your wallets, with progress markers." },
   ],
 };

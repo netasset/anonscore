@@ -637,8 +637,8 @@ function Landing({ onAnalyze, isMobile, onCases, onNav, onOpenTool }) {
         <div style={{ maxWidth: 860, margin: "0 auto" }}>
           <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", gap: isMobile ? 20 : 0 }}>
             {[
-              { n:"01", icon:"📋", title:"Paste an address", desc:"A Bitcoin address or a Lightning node pubkey. No account. The result stays in this browser." },
-              { n:"02", icon:"🔍", title:"The checks run here",  desc:"Eleven on-chain heuristics, or eight Lightning checks. The same patterns surveillance firms use — nothing is uploaded to score it." },
+              { n:"01", icon:"📋", title:"Paste an address", desc:"A Bitcoin address or a Lightning node pubkey. No account. The score is computed in this browser." },
+              { n:"02", icon:"🔍", title:"The checks run here",  desc:"Eleven on-chain heuristics, or eight Lightning checks, run on this device. The chain lookup is separate: by default the relay forwards it to a public explorer and its code does not store it." },
               { n:"03", icon:"🎯", title:"Score, then the first fix",  desc:"0–100, every issue explained, fixes ranked by the points they return. Plain English is one toggle." },
             ].map((s, i) => (
               <div key={i} style={{ display: "flex", gap: 14, alignItems: "flex-start", padding: isMobile ? 0 : "0 28px", borderLeft: !isMobile && i > 0 ? `1px solid ${T.border}` : "none" }}>

@@ -1,6 +1,6 @@
 # AnonScore
 
-**Free, client-side Bitcoin & Lightning privacy audit.** Paste a wallet address or Lightning node pubkey, get a privacy score (0–100), see every issue explained in plain English, and get a ranked fix plan. Nothing is stored. No accounts. No tracking.
+**Free Bitcoin & Lightning privacy audit.** Paste a wallet address or Lightning node pubkey and get a privacy score (0–100) computed in the browser, every issue explained in plain English, and a ranked fix plan. No accounts. No analytics. Chain lookups go to a public explorer, by default through the relay in `workers/relay/`.
 
 Live: <https://anonscore.com>
 
@@ -23,7 +23,7 @@ Live: <https://anonscore.com>
 
 ## Architecture
 
-Single static site. No backend, no database, no analytics.
+The pages are a static site. Two Cloudflare Workers run beside them: `workers/relay/` forwards explorer lookups and its code stores nothing, and `workers/ai/` is the optional assistant, which stores a 24-hour rate-limit counter. No analytics.
 
 | File | Role |
 |---|---|
@@ -32,7 +32,7 @@ Single static site. No backend, no database, no analytics.
 | `index.html` | Static shell: pre-rendered hero (instant paint), defer-loaded scripts, manifest + favicon + JSON-LD. |
 | `sw.js` | Service worker. Precaches for offline, serves stale-while-revalidate so returning visitors always converge on fresh code. No per-build cache key. |
 | `manifest.webmanifest` | PWA manifest — makes the site installable. |
-| `vendor/` | Self-hosted React, ReactDOM, canvas-confetti, dom-to-image-more, and Google Fonts. **Zero third-party requests at runtime.** |
+| `vendor/` | Self-hosted React, ReactDOM, canvas-confetti, dom-to-image-more, and font files. Scripts and fonts load from this folder, not from a CDN. |
 | `_headers` | Cloudflare security headers + strict CSP (`script-src 'self'`) + cache rules. |
 | `build.mjs` | One-shot compiler: concatenates `src/` in `MODULES` order, then writes `anonscore.js`. Touches nothing else. |
 | `scripts/test.mjs` | End-to-end test suite (68 checks: build invariants, honesty guards that fail CI if a public claim drifts from the code, relay-worker SSRF and no-tracking unit tests, AI-worker prompt and rate-limit tests, engine unit tests against the built bundle, browser smoke + a11y). Runs in CI on every PR. |
@@ -163,10 +163,11 @@ Spanish currently covers the landing + scanning surfaces. The dashboard/case-fil
 
 ## Privacy stance (what makes this site different)
 
-- **Zero third-party requests at runtime.** Every script, font, and asset is self-hosted under `/vendor/`. The only outbound calls are: the block explorer for the address you paste (blockstream.info or mempool.space — your choice, and by default routed through our open-source no-log relay so the explorer can't see your IP; one click switches to direct queries), and the AI worker if you opt in.
+- **Scripts, fonts, and assets are self-hosted** under `/vendor/`. Outbound calls are the block explorer for the address you paste (blockstream.info or mempool.space — your choice, and by default routed through the open-source relay, whose outbound GET copies none of your headers; one click switches to a direct query) and, if you opt in, the AI worker.
+- **What the workers store.** The relay (`workers/relay/worker.js`) has no KV or other bindings and no log calls, and `workers/relay/wrangler.toml` sets `observability.enabled = false`. The AI worker stores one KV integer, key `rl:<HMAC of the IP>:<UTC date>`, with a 24-hour TTL. It does not write the chat or the address. On failure it calls `console.error` with an error string — for an Anthropic error, the status and the first 200 characters of the error body. `workers/ai/wrangler.toml` also sets observability off.
 - **No cookies, no localStorage tracking, no analytics.** localStorage holds exactly five things, all local to your browser and never transmitted: your language choice (`anonscore_lang`), your recent scan history (`anonscore_history_v1` — last 5 addresses, clearable from the UI), dismissed fix items per address (`anonscore_fixes_v1:<addr>`), your privacy-relay setting (`anonscore_relay`), and your block-explorer choice (`anonscore_explorer`). Nothing else — no visitor ID, no session token, no analytics beacon.
 - **Strict CSP**: `script-src 'self'`. No inline scripts. No eval.
-- **Tor compatible**: no fingerprinting, no canvas tricks, no third-party requests.
+- **Tor compatible**: no fingerprinting and no analytics beacon. Lookups still go to the explorer or the relay, the same as in any other browser.
 - **Open source under MIT.** The full audit logic is in `src/`, plain JavaScript. Verifiable in minutes.
 
 ---
@@ -182,7 +183,7 @@ These same contacts are published machine-readably at [`/.well-known/security.tx
 
 **What we care about most**, given the threat model of a client-side privacy tool:
 
-- Anything that could leak a user's address off their device — the core promise is that the address you scan never reaches the AI worker or any server. The only outbound calls are the block explorer for the address you paste (by default via our open-source no-log relay — `workers/relay/` — so the explorer can't tie the address to your IP) and, if you opt in, the AI worker (also open source — `workers/ai/`) with the exact context shown in the consent gate. The worker builds its own system prompt; a client-supplied one is rejected.
+- Anything that could leak a user's address off their device. A scan sends the address to a block explorer, by default via the open-source relay in `workers/relay/`. That worker forwards a new GET with only `Accept` and `User-Agent: anonscore-relay`, so the explorer request does not carry the caller's headers, and the relay's code does not store the lookup. The scanned address is not added to the AI worker's body. If you opt in, `workers/ai/` receives the context the consent gate shows — score, issue names, recommendations, and the chat text as typed — and forwards that to Anthropic. The worker builds its own system prompt; a client-supplied one is rejected. It stores a 24-hour counter keyed by an HMAC of the IP, not the address or the chat.
 - CSP or self-hosting bypasses that would introduce a third-party runtime request.
 - XSS or injection via scanned addresses, URL params, or API responses.
 

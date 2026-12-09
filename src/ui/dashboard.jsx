@@ -480,9 +480,9 @@ function Dashboard({ address, addrInfo, utxos, txs, txSample, utxoSample, isMobi
             <div style={{ background: T.card, border: `1px solid ${T.cyan}33`, borderRadius: 16, overflow: "hidden" }}>
               <div style={{ display: "flex", gap: 0, borderBottom: `1px solid ${T.borderLo}` }}>
                 {[
-                  { icon: "✕", label: "Address never sent" },
-                  { icon: "✕", label: "No data stored" },
-                  { icon: "✕", label: "Not used for training" },
+                  { icon: "✕", label: "Address not attached" },
+                  { icon: "✓", label: "Only a 24h counter" },
+                  { icon: "✓", label: "Shown before send" },
                 ].map((badge, i) => (
                   <div key={i} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 5, padding: "7px 8px", borderRight: i < 2 ? `1px solid ${T.borderLo}` : undefined, background: T.greenLo }}>
                     <span style={{ fontFamily: T.mono, fontSize: 9, color: T.green, fontWeight: 700 }}>{badge.icon}</span>
@@ -497,7 +497,7 @@ function Dashboard({ address, addrInfo, utxos, txs, txSample, utxoSample, isMobi
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 14, fontWeight: 700, color: T.text, marginBottom: 3 }}>Ask the Privacy Assistant</div>
                   <div style={{ fontSize: 12, color: T.textMid, lineHeight: 1.55 }}>
-                    A walkthrough for your {checks.filter(c => c.status !== "pass").length} issues. You'll see the exact text first — the score and these findings, never your address. <span style={{ color: T.textDim }}>5 questions per session.</span>
+                    A walkthrough for your {checks.filter(c => c.status !== "pass").length} issues. You'll see the exact text first — the score and these findings. The scanned address is not attached. <span style={{ color: T.textDim }}>5 questions per session.</span>
                   </div>
                 </div>
                 <div style={{ flexShrink: 0, textAlign: "center" }}>
