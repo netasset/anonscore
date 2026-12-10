@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AnonScore — Bitcoin & Lightning Privacy Audit</title>
-  <meta name="description" content="Paste a Bitcoin address or Lightning node pubkey. Get a privacy score, every issue explained, and a ranked fix plan. Free, open source, nothing stored." />
+  <meta name="description" content="Paste a Bitcoin address or Lightning node pubkey. Get a privacy score, every issue explained, and a ranked fix plan. Free, open source. Scoring runs in your browser." />
   <meta name="theme-color" content="#0b0d14" />
   <link rel="canonical" href="https://anonscore.com/" />
 
@@ -15,7 +15,7 @@
 
   <!-- Open Graph / Twitter -->
   <meta property="og:title" content="AnonScore — Free Bitcoin & Lightning Privacy Audit" />
-  <meta property="og:description" content="11 Bitcoin heuristics + 8 Lightning checks. Score 0–100. Free, open source, runs in your browser. No data stored." />
+  <meta property="og:description" content="11 Bitcoin heuristics + 8 Lightning checks. Score 0–100. Free, open source. Scoring runs in your browser; chain lookups are fetched separately." />
   <meta property="og:url" content="https://anonscore.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://anonscore.com/og.png" />
@@ -42,7 +42,7 @@
     "url": "https://anonscore.com/",
     "applicationCategory": "SecurityApplication",
     "operatingSystem": "Any (web)",
-    "description": "Free client-side Bitcoin & Lightning privacy audit. Scores any address or node 0–100, explains every issue, and gives a ranked fix plan. Nothing is stored.",
+    "description": "Free Bitcoin and Lightning privacy audit. Scores any address or node 0–100 in the browser, explains every issue, and gives a ranked fix plan. Chain lookups go to a public explorer, by default through a relay whose code does not store them.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "isAccessibleForFree": true
   }
@@ -64,7 +64,7 @@
         <em style="color:#22D3EE">Find out in 60 seconds.</em>
       </h1>
       <p style="font-size:16px;color:#9096b8;line-height:1.7;max-width:520px;font-weight:300;margin:0 0 28px">
-        Paste a Bitcoin address or a Lightning node pubkey. Get a privacy score, every issue explained, and a ranked fix plan — free, open source, nothing stored.
+        Paste a Bitcoin address or a Lightning node pubkey. Get a privacy score, every issue explained, and a ranked fix plan — free, open source, scored in your browser.
       </p>
       <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#888fae;letter-spacing:1.5px;display:inline-flex;align-items:center;gap:8px">
         <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#22D3EE;box-shadow:0 0 8px #22D3EE"></span>
@@ -74,7 +74,7 @@
   </div>
   <noscript style="color:#e6edf3;font-family:sans-serif;display:block;max-width:480px;margin:80px auto;padding:0 24px;text-align:center;line-height:1.6">
     <h2 style="font-weight:600">JavaScript required</h2>
-    <p>This Bitcoin &amp; Lightning privacy audit runs entirely in your browser and needs JavaScript enabled. No data is ever sent to a server.</p>
+    <p>This page needs JavaScript. Scoring runs in the browser. Address lookups are sent to a public block explorer, by default through AnonScore's relay.</p>
   </noscript>
   <!-- Service worker registration. External (not inline) so the strict CSP
        (script-src 'self', no 'unsafe-inline') applies with no exceptions. -->

@@ -119,10 +119,10 @@ function CoachWaitlist({ onBack, isMobile, onNav }) {
           {[
             ["The full audit (11 BTC + 8 LN heuristics)", "✓ always free", "✓ always free"],
             ["AI assistant — messages per session",       "5",            "Unlimited"],
-            ["Memory across scans",                       "—",            "✓ passphrase-encrypted"],
+            ["Memory across scans",                       "—",            "Not built yet"],
             ["Multi-device continuity",                   "—",            "✓"],
             ["Personal fix queue with progress",          "Per address",  "✓ across every wallet"],
-            ["Address ever sent to the AI",               "Never",        "Never"],
+            ["Scanned address in the AI request",         "No",           "Not built yet"],
           ].map(([what, free, coach], i, arr) => (
             <div key={what} style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", borderBottom: i < arr.length - 1 ? `1px solid ${T.borderLo}` : undefined }}>
               <div style={{ padding: "12px 18px", fontSize: 13, color: T.text }}>{what}</div>
@@ -136,7 +136,7 @@ function CoachWaitlist({ onBack, isMobile, onNav }) {
         <div style={{ background: T.greenLo, border: `1px solid ${T.green}33`, borderRadius: 12, padding: "16px 20px" }}>
           <div style={{ fontFamily: T.mono, fontSize: 9, color: T.green, letterSpacing: 2, marginBottom: 8 }}>HOW PRIVACY HOLDS UP UNDER A PAID TIER</div>
           <div style={{ fontSize: 13, color: T.textMid, lineHeight: 1.7 }}>
-            Coach memory is encrypted client-side with a passphrase you choose — the server stores only ciphertext it can't read. Wallet addresses you scan are <strong style={{ color: T.text }}>never</strong> sent to the AI; only your score and issue names are. Free or paid, this stays the same.
+            This page is a waitlist. There is no Coach memory server in this repo, and nothing here is stored as encrypted memory. The assistant that runs today sends the score, issue names, and recommendations to the AI worker after you accept the disclosure, and does not attach the scanned address. That worker stores a 24-hour rate-limit counter, not the chat.
           </div>
         </div>
 

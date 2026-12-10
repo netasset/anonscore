@@ -194,8 +194,8 @@ function AiConsentGate({ score, grade, checks, recommendations, walletMeta, onAc
         <div style={{ background: T.redLo, border: `1px solid ${T.red}22`, borderRadius: 12, padding: "14px 16px", marginBottom: 18 }}>
           <div style={{ fontFamily: T.mono, fontSize: 9, color: T.red, letterSpacing: 1.5, marginBottom: 10 }}>✕ NEVER SENT</div>
           {(walletMeta?.isPublic
-            ? ["Your identity or IP address", "Any data beyond what's shown above"]
-            : ["Your Bitcoin address", "Transaction IDs or UTXO data", "Any data that could identify your wallet"]
+            ? ["Your IP inside this text — the worker only HMACs it for the 24h counter", "Anything you do not type into the chat"]
+            : ["Your Bitcoin address", "Transaction IDs or UTXO data", "Anything you do not type into the chat"]
           ).map((line, i) => (
             <div key={i} style={{ display: "flex", gap: 8, padding: "4px 0", borderTop: i > 0 ? `1px solid ${T.borderLo}` : undefined }}>
               <span style={{ color: T.red, fontSize: 10, flexShrink: 0, marginTop: 1 }}>✕</span>
@@ -205,14 +205,14 @@ function AiConsentGate({ score, grade, checks, recommendations, walletMeta, onAc
         </div>
 
         <div style={{ fontSize: 12, color: T.textDim, lineHeight: 1.7, marginBottom: 14 }}>
-          Anthropic does not train on API data. Each session is independent — no history persists between conversations.{" "}
+          Anthropic's API policy says they do not train on API inputs. This worker does not enforce that. This page does not save the chat.{" "}
           <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener noreferrer" style={{ color: T.cyan, textDecoration: "none" }}>Anthropic privacy policy →</a>
         </div>
 
         <div style={{ background: T.surface, border: `1px solid ${T.border}`, borderRadius: 12, padding: "12px 16px", marginBottom: 18 }}>
           <div style={{ fontFamily: T.mono, fontSize: 9, color: T.textDim, letterSpacing: 1.5, marginBottom: 8 }}>USAGE LIMITS</div>
           <div style={{ fontSize: 12, color: T.textMid, lineHeight: 1.7 }}>
-            <strong style={{ color: T.text }}>5 messages per conversation.</strong> To prevent abuse, a temporary anonymous counter is stored for 24 hours against a hashed version of your IP — never linked to you or your address. Resets daily.
+            <strong style={{ color: T.text }}>5 messages in this chat,</strong> and 5 requests per HMAC of your IP per UTC day. The worker stores that count — an integer — for 24 hours, not the address.
           </div>
         </div>
 
@@ -250,7 +250,7 @@ function ConfirmScanModal({ pendingScan, onCancel, onConfirm }) {
         </div>
         <div style={{ fontSize: 13, color: T.textMid, lineHeight: 1.65, marginBottom: 20 }}>
           {relay
-            ? <>The privacy relay is on, so {exp.label} sees the address and not your IP. Nothing is stored. Turn the relay off under the address box if you would rather the lookup never touch AnonScore.</>
+            ? <>The privacy relay is on, so {exp.label} sees the address and not your IP. The relay forwards that request, and its code stores nothing. Turn the relay off under the address box if you would rather the lookup never touch AnonScore.</>
             : <>The privacy relay is off, so this queries {exp.label} directly and that explorer sees your IP next to the address. Turn the relay on under the address box to hide it.</>}
         </div>
         <div style={{ display: "flex", gap: 10 }}>
@@ -349,7 +349,7 @@ function AiAssistant({ checks, recommendations, score, grade, onClose, starters:
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: T.text }}>Privacy Assistant</div>
             <div style={{ fontFamily: T.mono, fontSize: 9, color: T.textDim, letterSpacing: 1 }}>Powered by Claude</div>
-            <div style={{ fontFamily: T.mono, fontSize: 9, color: T.textDim, letterSpacing: 1 }}>Address never shared</div>
+            <div style={{ fontFamily: T.mono, fontSize: 9, color: T.textDim, letterSpacing: 1 }}>Scanned address omitted</div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             {!exhausted && !rateLimited && (
