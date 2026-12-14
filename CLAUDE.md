@@ -43,11 +43,12 @@ sync with `src/`. Run the full suite with `npm test` (build invariants
 - **Never push to `main`** — it is not branch-protected (no protection rule, no
   rulesets), so GitHub will not stop a direct push. Work on a `claude/*` branch,
   open a PR.
-- **Auto-merge**: `.github/workflows/auto-merge.yml` merges a `claude/*` PR only
- after the **`test`** check passes (that's the only required check — `build` only
- runs when `src/` or `build.mjs` changes) **and** a human who is not the PR author has
- approved it. PRs that touch the test suite, the build, or CI never auto-merge.
- Cloudflare Pages deploys from `main`, so a green check alone must not ship.
+- **Auto-merge is off**: `.github/workflows/auto-merge.yml` is still in the repo, but
+  the "Auto-merge claude PRs" workflow is disabled in Actions (last run 2026-12-10).
+  Nothing merges by itself: open the PR and Nav merges it. If the workflow is ever
+  turned back on, it merges a `claude/*` PR only after the `test` check passes and a
+  human who is not the author has approved it, and never one that touches the test
+  suite, the build or CI. Cloudflare Pages deploys from `main`.
 - Don't hand-edit `anonscore.js`; CI rebuilds it. Commit the rebuilt `anonscore.js`
   so the diff is correct. (`sw.js` is no longer touched by the build — it uses
   stale-while-revalidate, so there's no per-build cache hash to stamp or conflict on.)
