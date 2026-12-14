@@ -28,7 +28,7 @@ npm run build
 - `npm test` (`node scripts/test.mjs`) exited 0 and printed `✓ All checks passed`. It covers build invariants, relay and AI worker unit tests, a local static server, headless-browser smoke, engine checks against the built bundle, and axe accessibility.
 - `npm run build` (`node build.mjs`) finished. `anonscore.js` stayed identical to the committed file (`git hash-object` matched `HEAD:anonscore.js`).
 
-`package.json` also has `npm run smoke:live` and `npm run fetch-fonts`. Neither was run here. `smoke:live` is the failing check in [Known issues](#known-issues). `fetch-fonts` (`scripts/fetch-fonts.mjs`) re-fetches the self-hosted font files.
+`package.json` also has `npm run smoke:live` and `npm run fetch-fonts`. Neither was run here. `fetch-fonts` (`scripts/fetch-fonts.mjs`) re-fetches the self-hosted font files. The live-smoke history is in [Known issues](#known-issues).
 
 ### What CI runs
 
@@ -50,7 +50,7 @@ Workers deploy from `.github/workflows/deploy-workers.yml`:
 - The AI job skips the deploy, and stays green, while `workers/ai/wrangler.toml` still has `id = "<your-kv-namespace-id>"` and the repository variable or secret `AI_KV_NAMESPACE_ID` is unset. `ANTHROPIC_API_KEY` and `IP_HASH_SALT` are Worker secrets set with `wrangler secret put`. The workflow does not upload them.
 - After a successful relay deploy, the same workflow runs `npm run smoke:live`.
 
-**Live smoke** (`.github/workflows/smoke-live.yml`) runs `npm run smoke:live` on the cron `17 6 * * *`, on `workflow_dispatch`, and on pushes to `main`. It is failing. See [Known issues](#known-issues).
+**Live smoke** (`.github/workflows/smoke-live.yml`) runs `npm run smoke:live` on the cron `17 6 * * *`, on `workflow_dispatch`, and on pushes to `main`.
 
 ## Repo layout and conventions
 
@@ -93,17 +93,8 @@ The test suite fails the build when a public claim drifts from the code (localSt
 - Never claim tests pass without running them. Never invent data, APIs, or features.
 - Keep this file current when commands or conventions change.
 
-`main` is protected. Open a pull request. Do not push to `main`.
+Open a pull request. Do not push to `main`. `GET /repos/netasset/anonscore/branches/main` returns `"protected": false` (checked 2026-12-14).
 
 ## Known issues
 
-**Live smoke fails on transaction and history paths.** The Live smoke workflow is failing. The run on 2026-12-10 ([run 48664290491](https://github.com/netasset/anonscore/actions/runs/48664290491)) got HTTP 404 `{"error":"not found"}` from `https://anonscore-relay.netassetpremium.workers.dev` for:
-
-- `/btc/tx/<txid>`
-- `/btc/tx/<txid>/outspends`
-- `/btc/address/<addr>/txs/chain/<cursor>`
-- the same three paths under `/btcm/`
-
-That is 8 failed checks: each shape on `/btc` and `/btcm`, with `/txs/chain` hit twice (the genesis txid and the page cursor from `/txs`). Address summary, `/utxo`, `/txs`, the Lightning node lookup, malformed-txid rejection, and the site bundle hash passed in that run. `npm run smoke:live` was not re-run for this change.
-
-The smoke script and the source allowlist agree. `scripts/smoke-live.mjs` requests those paths, and `ALLOW` in `workers/relay/worker.js` matches them (`/btcm?/tx/<64 hex>`, `/btcm?/tx/<64 hex>/outspends`, and `/btcm?/address/<addr>/txs/chain/<64 hex>`). The current worker answers a blocked path with HTTP 403 `{"error":"path not allowed"}`. Its comment says `{"error":"not found"}` on HTTP 404 was the previous block body, for the worker that is still deployed. The deployed relay is the side that is wrong: it is still that older build. Redeploying the current `workers/relay/worker.js` is what puts those paths on the live allowlist.
+The deployed relay was stale until the 2026-12-11 redeploy ([Deploy workers run 48792367413](https://github.com/netasset/anonscore/actions/runs/48792367413)): Live smoke had been returning HTTP 404 `{"error":"not found"}` on `/tx`, `/tx/.../outspends`, and `/txs/chain` for both `/btc` and `/btcm`, and every Live smoke run since then has passed (through the 2026-12-13 schedule).
