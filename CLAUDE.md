@@ -40,8 +40,9 @@ sync with `src/`. Run the full suite with `npm test` (build invariants
 
 ## Ship / pipeline (fully automated)
 
-- **Never push to `main`** — it's branch-protected (direct push → 403). Work on a
-  `claude/*` branch, open a PR.
+- **Never push to `main`** — it is not branch-protected (no protection rule, no
+  rulesets), so GitHub will not stop a direct push. Work on a `claude/*` branch,
+  open a PR.
 - **Auto-merge**: `.github/workflows/auto-merge.yml` merges a `claude/*` PR only
  after the **`test`** check passes (that's the only required check — `build` only
  runs when `src/` or `build.mjs` changes) **and** a human who is not the PR author has
